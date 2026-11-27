@@ -7,6 +7,7 @@ const services = [
   ["Automation", "/services#automation"],
   ["Performance", "/services#performance"],
   ["Security", "/services#security"],
+  ["Functional", "/services#functional"],
 ];
 
 const company = [
