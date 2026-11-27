@@ -331,7 +331,7 @@ nav button,
   padding: 16px 0;
   border: 0;
   background: transparent;
-  text-align: right;
+  text-align: left;
 }
 .ant-drawer-body .mobile-drawer-nav-divider {
   border-bottom: 1px solid #dbd8bd;

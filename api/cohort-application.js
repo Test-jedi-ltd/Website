@@ -12,6 +12,33 @@ const allowedExperienceLevels = new Set([
   "Some testing experience",
   "Working QA professional",
 ]);
+const phoneRules = {
+  "+234": { pattern: /^(?:0)?[789]\d{9}$/ },
+  "+1": { pattern: /^[2-9]\d{2}[2-9]\d{6}$/ },
+  "+44": { pattern: /^(?:0)?7\d{9}$/ },
+  "+233": { pattern: /^(?:0)?[2-57-9]\d{8}$/ },
+  "+254": { pattern: /^(?:0)?7\d{8}$/ },
+  "+27": { pattern: /^(?:0)?[6-8]\d{8}$/ },
+  "+91": { pattern: /^(?:0)?[6-9]\d{9}$/ },
+};
+const isValidPhone = (phone, countryCode) => {
+  const rule = phoneRules[countryCode];
+  if (!rule || !/^\+?[0-9\s().-]+$/.test(phone)) return false;
+
+  const codeDigits = countryCode.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, "");
+  let nationalNumber = digits;
+
+  if (digits.startsWith(`00${codeDigits}`)) {
+    nationalNumber = digits.slice(codeDigits.length + 2);
+  } else if (digits.startsWith(codeDigits)) {
+    nationalNumber = digits.slice(codeDigits.length);
+  }
+
+  if (phone.trim().startsWith("+") && !digits.startsWith(codeDigits)) return false;
+
+  return rule.pattern.test(nationalNumber);
+};
 const allowedOrigins = new Set([
   "https://test-jedi.com",
   "https://www.test-jedi.com",
@@ -71,11 +98,12 @@ module.exports = async function cohortApplication(req, res) {
   const name = readText(body.fullName, 120);
   const email = readText(body.email, 254);
   const phone = readText(body.phone, 40);
+  const countryCode = readText(body.countryCode, 8);
   const experience = readText(body.experience, 80);
   const hasLaptop = readText(body.hasLaptop, 3);
   const tracks = body.tracks;
 
-  if (!name || !email || !phone || !experience || !hasLaptop) {
+  if (!name || !email || !phone || !countryCode || !experience || !hasLaptop) {
     return res.status(400).json({ error: "Please complete all required fields." });
   }
   if (/[\r\n]/.test(name)) {
@@ -85,13 +113,8 @@ module.exports = async function cohortApplication(req, res) {
     return res.status(400).json({ error: "Please enter a valid email address." });
   }
 
-  const phoneDigits = phone.replace(/\D/g, "").length;
-  if (
-    !/^\+?[0-9\s().-]+$/.test(phone) ||
-    phoneDigits < 7 ||
-    phoneDigits > 15
-  ) {
-    return res.status(400).json({ error: "Please enter a valid phone number." });
+  if (!isValidPhone(phone, countryCode)) {
+    return res.status(400).json({ error: "Please enter a valid phone number for the selected country." });
   }
   if (
     !Array.isArray(tracks) ||
@@ -114,7 +137,7 @@ module.exports = async function cohortApplication(req, res) {
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,
-    `Phone / WhatsApp: ${phone}`,
+    `Phone / WhatsApp: ${countryCode} ${phone}`,
     `Tracks of interest: ${tracks.join(", ")}`,
     `Experience level: ${experience}`,
     `Laptop and internet access: ${hasLaptop}`,

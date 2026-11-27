@@ -84,7 +84,7 @@ const Navbar = () => {
             }`}
             onClick={goToContact}
           >
-            {pathname === "/contact" ? "You're here" : labelConfig.proposeProject}
+            {pathname === "/contact" ? "You're here" : labelConfig.proposeProjectLower}
           </button>
           <button
             className={`${open ? "hidden" : "inline-flex"} lg:hidden h-9 w-9 items-center justify-center sm:h-10 sm:w-10`}
@@ -141,12 +141,12 @@ const Navbar = () => {
             body: { paddingTop: 8, paddingBottom: 18 },
           }}
         >
-          <nav className="flex flex-col items-end text-right">
+          <nav className="flex flex-col items-start text-left">
             <button className={`mobile-drawer-nav-option mobile-drawer-nav-divider ${pathname === "/services" ? "text-accent-brown" : "text-dark-brown"}`} onClick={goToServices}>{labelConfig.navbarServices}</button>
             <button className={`mobile-drawer-nav-option mobile-drawer-nav-divider ${pathname === "/careers" ? "text-accent-brown" : "text-dark-brown"}`} onClick={goToCareers}>{labelConfig.navbarCohorts}</button>
             <button className={`mobile-drawer-nav-option ${pathname.startsWith("/blog") ? "text-accent-brown" : "text-dark-brown"}`} onClick={goToBlog}>{labelConfig.navbarBlog}</button>
             <button
-              className={`mt-2 inline-flex h-[38px] items-center justify-center self-end px-5 text-[12px] text-light-brown font-semibold tracking-[0.08em] ${pathname === "/contact" ? "bg-dark-brown" : "bg-accent-brown"}`}
+              className={`mt-2 inline-flex h-[38px] items-center justify-start self-start px-5 text-[12px] text-light-brown font-semibold tracking-[0.08em] ${pathname === "/contact" ? "bg-dark-brown" : "bg-accent-brown"}`}
               onClick={goToContact}
             >
               {pathname === "/contact" ? "You're here" : labelConfig.proposeProjectLower}

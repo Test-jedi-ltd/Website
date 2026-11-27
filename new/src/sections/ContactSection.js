@@ -242,7 +242,7 @@ const ContactSection = () => (
         </h2>
         <p className="mt-[15px] max-w-[579px] text-[16px] lg:text-[20px] leading-[26px] text-dark-brown">
           <span className="font-['DM_Sans']">
-            We reply within two working days with a test plan, a team shape and a price. No
+            We reply immediately. We’ll include a test plan, a team shape and a price. No
             discovery call required first.
           </span>
         </p>

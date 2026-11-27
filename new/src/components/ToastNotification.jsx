@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { createPortal } from "react-dom"
 
 const notificationStyles = {
   success: {
@@ -75,7 +76,7 @@ export default function ToastNotification({ type, message, onDismiss }) {
     return () => window.clearTimeout(timeoutId)
   }, [duration, onDismiss])
 
-  return (
+  return createPortal(
     <div
       className={`fixed right-4 top-20 z-[60] w-[calc(100vw-2rem)] max-w-[400px] overflow-hidden rounded-[12px] border shadow-[0_16px_40px_rgba(21,18,64,0.18)] sm:right-6 sm:top-[90px] lg:top-[102px] ${notification.container}`}
       role={role}
@@ -124,6 +125,7 @@ export default function ToastNotification({ type, message, onDismiss }) {
           }}
         />
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

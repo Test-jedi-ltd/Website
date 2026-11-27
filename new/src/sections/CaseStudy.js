@@ -71,7 +71,7 @@ const CaseStudy = () => {
             </span>
           </blockquote>
           <p className="mt-[24px] font-bold uppercase tracking-[0.14em] text-[#645A6D]">
-            <span className="font-['DM_Sans']">QA Lead · Barge company</span>
+            <span className="font-['DM_Sans']">Barge company</span>
           </p>
         </div>
 
@@ -89,7 +89,7 @@ const CaseStudy = () => {
             </span>
           </blockquote>
           <p className="mt-[24px] font-bold uppercase tracking-[0.14em] text-[#645A6D]">
-            <span className="font-['DM_Sans']">QA Lead · Galafy</span>
+            <span className="font-['DM_Sans']">Galafy</span>
           </p>
         </div>
       </div>

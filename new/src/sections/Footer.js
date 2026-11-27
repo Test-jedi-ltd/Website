@@ -3,16 +3,16 @@ import footerLogo from "../assets/footer-logo.svg";
 import { labelConfig } from "../assets/static.config";
 
 const services = [
-  ["Full-cycle testing", "#services"],
-  ["Automation", "#services"],
-  ["Performance", "#services"],
-  ["Security", "#services"],
+  ["Full-cycle testing", "/services#full-cycle-testing"],
+  ["Automation", "/services#automation"],
+  ["Performance", "/services#performance"],
+  ["Security", "/services#security"],
 ];
 
 const company = [
-  ["Mission", "#mission"],
-  ["Cohorts", "#cohorts"],
-  ["Blog", "#blog"],
+  ["Mission", "/#mission"],
+  ["Cohorts", "/careers"],
+  ["Blog", "/blog"],
 ];
 
 const contact = [
@@ -35,7 +35,7 @@ const Footer = ({ hideCta = false }) => (
           </h2>
           <p className="mt-[10px] leading-[24px] text-[#E8D6AF]">
             <span className="font-['DM_Sans']">
-              Tell us the scope and the deadline. We’ll reply with a test plan and a price within two working days.
+              Tell us the scope and the deadline. We reply immediately.
             </span>
           </p>
         </div>
@@ -74,9 +74,9 @@ const Footer = ({ hideCta = false }) => (
           <ul className="mt-[11px] text-[14px] leading-[22px] text-[#9E8F90]">
             {services.map(([label, href]) => (
               <li key={label}>
-                <a className="transition-colors hover:text-[#FDF9D2]" href={href}>
+                <Link className="transition-colors hover:text-[#FDF9D2]" to={href}>
                   <span className="font-['DM_Sans']">{label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -89,9 +89,9 @@ const Footer = ({ hideCta = false }) => (
           <ul className="mt-[11px] text-[14px] leading-[22px] text-[#9E8F90]">
             {company.map(([label, href]) => (
               <li key={label}>
-                <a className="transition-colors hover:text-[#FDF9D2]" href={href}>
+                <Link className="transition-colors hover:text-[#FDF9D2]" to={href}>
                   <span className="font-['DM_Sans']">{label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

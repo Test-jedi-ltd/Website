@@ -31,12 +31,15 @@ afterEach(() => {
   }
 })
 
-const completeFormExcept = (form, { email, phone, track } = {}) => {
+const completeFormExcept = (form, { email, phone, countryCode, track } = {}) => {
   fireEvent.change(screen.getByLabelText("Full name"), {
     target: { value: "Jane Applicant" },
   })
   fireEvent.change(screen.getByLabelText("Email address"), {
     target: { value: email || "jane@example.com" },
+  })
+  fireEvent.change(screen.getByLabelText("Country code"), {
+    target: { value: countryCode || "+234" },
   })
   fireEvent.change(screen.getByLabelText("Phone / WhatsApp number"), {
     target: { value: phone || "+234 80 1234 5678" },
@@ -87,10 +90,37 @@ describe("cohort application form validation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit cohort application" }))
 
     expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid email address.")
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid phone number with 7–15 digits.")
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid phone number for Nigeria")
     expect(form.elements.email).toHaveFocus()
     expect(screen.queryByText("Application received")).not.toBeInTheDocument()
     expect(global.fetch).not.toHaveBeenCalled()
+  })
+
+  it("rejects a phone number that is too short for the selected country", () => {
+    const form = openApplicationForm()
+    completeFormExcept(form, { phone: "+234 123 4567" })
+
+    fireEvent.click(screen.getByRole("button", { name: "Submit cohort application" }))
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid phone number for Nigeria")
+    expect(form.elements.phone).toHaveFocus()
+    expect(screen.queryByText("Application received")).not.toBeInTheDocument()
+    expect(global.fetch).not.toHaveBeenCalled()
+  })
+
+  it("validates the phone number against the selected country code", async () => {
+    const form = openApplicationForm()
+    completeFormExcept(form, {
+      countryCode: "+1",
+      phone: "+1 202 555 0123",
+    })
+
+    fireEvent.click(screen.getByRole("button", { name: "Submit cohort application" }))
+
+    expect(await screen.findByText("Application received")).toBeInTheDocument()
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual(
+      expect.objectContaining({ countryCode: "+1", phone: "+1 202 555 0123" })
+    )
   })
 
   it("sends a complete application and confirms success", async () => {
@@ -111,6 +141,7 @@ describe("cohort application form validation", () => {
       fullName: "Jane Applicant",
       email: "jane@example.com",
       phone: "+234 80 1234 5678",
+      countryCode: "+234",
       tracks: ["Manual QA Tester"],
       experience: "Complete beginner",
       hasLaptop: "Yes",

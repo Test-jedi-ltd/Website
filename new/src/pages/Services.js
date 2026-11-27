@@ -5,9 +5,9 @@ import serviceIllustrationOne from "../assets/illustration-services.svg";
 import serviceIllustrationTwo from "../assets/illustration-services-2.svg";
 
 const services = [
-  ["03", "Performance", ["Speed under", "real load"], "We audit speed and stability, find the gaps and recommend optimisations, so responsiveness holds at peak."],
-  ["04", "Security", ["Certified and", "enterprise-ready"], "Vulnerability testing, access-control checks and secure data handling across tester management."],
-  ["05", "Functional", ["Intended output,", "every input"], "Rigorous validation so there are no confusing misfires for your customers on release day."],
+  ["03", "Performance", ["Speed under", "real load"], "We audit speed and stability, find the gaps and recommend optimisations, so responsiveness holds at peak.", "performance"],
+  ["04", "Security", ["Certified and", "enterprise-ready"], "Vulnerability testing, access-control checks and secure data handling across tester management.", "security"],
+  ["05", "Functional", ["Intended output,", "every input"], "Rigorous validation so there are no confusing misfires for your customers on release day.", "functional"],
 ];
 
 const Eyebrow = ({ children }) => (
@@ -24,7 +24,7 @@ const Bullet = ({ children }) => (
 );
 
 const ServiceOne = () => (
-  <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] xl:items-center xl:gap-14">
+  <div id="full-cycle-testing" className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] xl:items-center xl:gap-14">
     <div className="flex flex-col gap-5">
       <Eyebrow>01 Full-cycle testing</Eyebrow>
       <h2 className="mt-[12px] text-[40px] lg:text-[48px] leading-none text-dark-brown">
@@ -49,7 +49,7 @@ const ServiceOne = () => (
 );
 
 const ServiceTwo = () => (
-  <div className="mt-[99px] flex flex-col-reverse gap-10 xl:grid xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] xl:items-center xl:gap-14">
+  <div id="automation" className="mt-[99px] flex flex-col-reverse gap-10 xl:grid xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] xl:items-center xl:gap-14">
     <div className="flex items-center justify-center lg:justify-start">
       <img src={serviceIllustrationTwo} alt="Test automation pipeline" className="h-auto w-full max-w-full xl:order-first" />
     </div>
@@ -99,8 +99,8 @@ const ServicesPage = () => (
         <ServiceOne />
         <ServiceTwo />
         <div className="mt-[124px] grid gap-10 lg:grid-cols-3 lg:gap-[56px]">
-          {services.map(([number, eyebrow, title, body]) => (
-            <article key={number} className="flex flex-col gap-[11px]">
+          {services.map(([number, eyebrow, title, body, id]) => (
+            <article id={id} key={number} className="flex flex-col gap-[11px]">
               <Eyebrow>{number} {eyebrow}</Eyebrow>
               <h2 className="mt-[12px] text-[30px] lg:text-[40px] leading-[0.97]">
                 <span className="font-['Barlow_Condensed'] font-bold uppercase">

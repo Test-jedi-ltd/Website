@@ -47,7 +47,9 @@ describe("ContactSection notifications", () => {
 
     submitContactForm()
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Success!")
+    const toast = await screen.findByRole("status")
+    expect(toast).toHaveTextContent("Success!")
+    expect(toast.parentElement).toBe(document.body)
     expect(screen.getByText("Message sent successfully. We'll be in touch soon.")).toBeInTheDocument()
   })
 

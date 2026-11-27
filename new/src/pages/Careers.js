@@ -43,6 +43,35 @@ const roles = [
   ],
 ];
 
+const phoneRules = {
+  "+234": { country: "Nigeria", pattern: /^(?:0)?[789]\d{9}$/, example: "+234 803 123 4567" },
+  "+1": { country: "United States/Canada", pattern: /^[2-9]\d{2}[2-9]\d{6}$/, example: "+1 202 555 0123" },
+  "+44": { country: "United Kingdom", pattern: /^(?:0)?7\d{9}$/, example: "+44 7700 900123" },
+  "+233": { country: "Ghana", pattern: /^(?:0)?[2-57-9]\d{8}$/, example: "+233 24 123 4567" },
+  "+254": { country: "Kenya", pattern: /^(?:0)?7\d{8}$/, example: "+254 712 345678" },
+  "+27": { country: "South Africa", pattern: /^(?:0)?[6-8]\d{8}$/, example: "+27 82 123 4567" },
+  "+91": { country: "India", pattern: /^(?:0)?[6-9]\d{9}$/, example: "+91 81234 56789" },
+};
+
+const isValidPhone = (phone, countryCode) => {
+  const rule = phoneRules[countryCode];
+  if (!rule || !/^\+?[0-9\s().-]+$/.test(phone)) return false;
+
+  const codeDigits = countryCode.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, "");
+  let nationalNumber = digits;
+
+  if (digits.startsWith(`00${codeDigits}`)) {
+    nationalNumber = digits.slice(codeDigits.length + 2);
+  } else if (digits.startsWith(codeDigits)) {
+    nationalNumber = digits.slice(codeDigits.length);
+  }
+
+  if (phone.trim().startsWith("+") && !digits.startsWith(codeDigits)) return false;
+
+  return rule.pattern.test(nationalNumber);
+};
+
 const CareersPage = () => {
   const [applicationOpen, setApplicationOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -77,7 +106,7 @@ const CareersPage = () => {
     const form = event.currentTarget;
     const email = form.elements.email;
     const phone = form.elements.phone.value.trim();
-    const phoneDigits = phone.replace(/\D/g, "").length;
+    const countryCode = form.elements.countryCode.value;
     const errors = {};
 
     if (!form.elements.fullName.value.trim()) {
@@ -86,12 +115,11 @@ const CareersPage = () => {
     if (!email.value.trim() || !email.checkValidity()) {
       errors.email = "Enter a valid email address.";
     }
-    if (
-      !/^\+?[0-9\s().-]+$/.test(phone) ||
-      phoneDigits < 7 ||
-      phoneDigits > 15
-    ) {
-      errors.phone = "Enter a valid phone number with 7–15 digits.";
+    if (!isValidPhone(phone, countryCode)) {
+      const rule = phoneRules[countryCode];
+      errors.phone = rule
+        ? `Enter a valid phone number for ${rule.country} (e.g. ${rule.example}).`
+        : "Enter a valid phone number for the selected country code.";
     }
     if (tracks.length === 0) {
       errors.tracks = "Select at least one track of interest.";
@@ -134,6 +162,7 @@ const CareersPage = () => {
         fullName: form.elements.fullName.value.trim(),
         email: form.elements.email.value.trim(),
         phone: form.elements.phone.value.trim(),
+        countryCode: form.elements.countryCode.value,
         tracks,
         experience: form.elements.experience.value,
         hasLaptop,
@@ -352,6 +381,18 @@ const CareersPage = () => {
                 onChange={() => clearValidationError("email")}
               />
               {validationErrors.email && <span className="cohort-field-error" id="email-error">{validationErrors.email}</span>}
+            </label>
+            <label>
+              Country code
+              <select
+                name="countryCode"
+                defaultValue="+234"
+                onChange={() => clearValidationError("phone")}
+              >
+                {Object.entries(phoneRules).map(([code, rule]) => (
+                  <option key={code} value={code}>{rule.country} ({code})</option>
+                ))}
+              </select>
             </label>
             <label>
               Phone / WhatsApp number
