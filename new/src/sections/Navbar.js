@@ -61,7 +61,7 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 grid h-[64px] grid-cols-[auto_1fr_auto] items-center px-4 sm:h-[74px] sm:px-5 lg:h-[86px] lg:pl-[4vw] lg:pr-[14.9vw] ${
+        className={`fixed inset-x-0 top-0 z-50 grid h-[64px] grid-cols-[auto_1fr_auto] items-center px-4 sm:h-[74px] sm:px-5 lg:h-[86px] lg:px-[4vw] ${
         open
           ? "border-b border-dark-brown/10 bg-light-brown/85 backdrop-blur-md"
           : "border-b border-[rgba(21,18,64,0.14)] bg-light-brown/90 backdrop-blur-md"
